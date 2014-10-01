@@ -5,3 +5,5 @@
   Having support for term-level recursion would allow us to discuss benefits of using QDSLs versus normal approaches when it comes to _observable sharing_. Claessen et al and Andy Gill et al both have somewhat non-satisfactory solutions to observable sharing. QDSLs provide a natural solution to the problem.
 * Adding support for type-level recursion:
   Having support for type-level recursion would allow us to encode (restricted) ADTs. Currently the normaliser only supports sums and products. Alternatively, we can provide a general support for ADTs with having the normaliser parametric on ADT definitions (sketchy solution).
+* Adding support for ADTs
+

@@ -10,11 +10,6 @@
 
 
 ***
-
-## Simplification of the tool
-
-***
-
 ## Free Tools Provided for EDSLs
 
 > Shayan: it would be great if you could share your view on possibly what other "free" things we can (or cannot) provide. 
@@ -28,3 +23,9 @@
 
 * Free Desugaring Transformations
    As discussed in the related note.
+
+***
+
+## Simplification of the tool
+
+***

@@ -1,4 +1,4 @@
-# Remaining Tasks
+# Remaining Code Related Tasks
 * Adding the support for polymorphism: 
   The normaliser currently does not support polymorphism and this would avoid us deploying the normaliser as an off-the-shelf tool. For example, the 'While' construct in Feldspar is polymorphic and the only way to deal with it in the normaliser is to bake it in the AST (as a separate construct, not a free variable) and duplicate the corresponding normalisation code.
 * Adding the support for term-level recursion: 

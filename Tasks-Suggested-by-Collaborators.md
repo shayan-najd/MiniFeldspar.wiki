@@ -1,4 +1,4 @@
-# Table
+## Table
 
 > Phil:
 > Following up on The Table.   
@@ -7,3 +7,4 @@
 > For FFT, the original Feldspar implementation is much slower than ours because it loses sharing. 
 > But we were expecting the other two rows to have identical runtimes to ours for the final target code. 
 > Why do they not?
+

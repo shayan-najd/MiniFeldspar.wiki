@@ -2,17 +2,16 @@ Assume the following:
 
 <source lang="haskell">
 import qualified Language.Haskell.TH.Syntax as TH
-type THExp a = TH.Q (TH.TExp a)
-</source>
+type THExp a = TH.Q (TH.TExp a)</source>
 
 Also assume "ErrM a" is a correct monadic implementation of "Either String a"; "fail" in the default implementation of "Either" monad in "Prelude", calls "error" rather than returning "Left errorMessageString".
  
 We have two designs one based on ADTs and another based on GADTs:
 
-* ADT based design is (Exp , translate :: THExp t -> Env -> ErrM Exp , normalise :: Exp -> Exp)
-* GADT based design is  (Exp g t , translate :: THExp t -> Env g -> ErrM (Exp g t) , normalise :: Exp g t -> Exp g t)
+* ADT based design is <code>(Exp , translate :: THExp t -> Env -> ErrM Exp , normalise :: Exp -> Exp)</code>
+* GADT based design is <code>(Exp g t , translate :: THExp t -> Env g -> ErrM (Exp g t) , normalise :: Exp g t -> Exp g t)</code>
 
-where the typing environment of free variables (i.e. domain-specific constructs) "Env" for ADT based design is defined as follows:
+Where the typing environment of free variables (i.e. domain-specific constructs) "Env" for the ADT based design is defined as follows:
 <source lang="haskell">
   data Env = 
       Emp
@@ -21,10 +20,8 @@ where the typing environment of free variables (i.e. domain-specific constructs)
   data Typ =
       Int 
     | Arr Typ Typ 
-    | ...
-</source>
- 
-and the typing environment of free variables (i.e. domain-specific constructs) "Env" for GADT based design is defined as follows:
+    | ...</source>
+and the typing environment of free variables (i.e. domain-specific constructs) "Env" for the GADT based design is defined as follows:
 <source lang="haskell">
   data Env g where
      Emp  :: Env () 
@@ -33,5 +30,4 @@ and the typing environment of free variables (i.e. domain-specific constructs) "
   data Typ a where
     Int :: Typ Int
     Arr :: Typ a -> Typ b -> Typ (a -> b)
-    ...
-</source>
+    ...</source>

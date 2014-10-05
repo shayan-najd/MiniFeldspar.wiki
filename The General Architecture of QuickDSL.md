@@ -11,12 +11,17 @@ We have two designs one based on ADTs and another based on GADTs:
 * ADT based design is as follows:
 
   > data Env = 
+  >
   >       Emp
+  >
   >     | Cons TH.Name Typ Env
   >
-  > data Typ = 
+  > data Typ =
+  > 
   >       Int 
+  >
   >     | Arr Typ Typ 
+  >
   >     | ...
 
   QuickDSL is `(Exp , translate :: THExp t -> Env -> ErrM Exp , normalise :: Exp -> Exp)`   

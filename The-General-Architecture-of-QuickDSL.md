@@ -1,7 +1,7 @@
 Assume the following:
 
-> import qualified Language.Haskell.TH.Syntax as TH 
-> type THExp a = TH.Q (TH.TExp a)
+`import qualified Language.Haskell.TH.Syntax as TH `
+`type THExp a = TH.Q (TH.TExp a)`
 
 Also assume `ErrM a` is a "correct" monadic implementation of `Either String a`. (`fail` in the default implementation of `Either` monad in `Prelude`, calls `error` rather than returning `Left errorMessage`) 
  

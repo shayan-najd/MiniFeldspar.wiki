@@ -18,7 +18,7 @@ a. the one built into QuickDSL (i.e. "( , )" for pairs, Left, Right, and "()")
 
 b. the domain-specific constructs which are built into the back-end of a specific QDSL (e.g. "While"). 
 
-We also have user defined functions like "myPair = [|| \ x -> (x , x) ||]"
+We also have user defined functions like `myPair = [|| \ x -> (x , x) ||]`.
 
 The (a) constructs should always be written without "$$".
 

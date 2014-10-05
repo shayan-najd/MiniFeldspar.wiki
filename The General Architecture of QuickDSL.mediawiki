@@ -5,7 +5,7 @@ import qualified Language.Haskell.TH.Syntax as TH
 type THExp a = TH.Q (TH.TExp a)
 </source>
 
-Also assume `ErrM a` is a "correct" monadic implementation of `Either String a`. (`fail` in the default implementation of `Either` monad in `Prelude`, calls `error` rather than returning `Left errorMessage`) 
+Also assume <source lang="haskell">ErrM a</source> is a "correct" monadic implementation of `Either String a`. (`fail` in the default implementation of `Either` monad in `Prelude`, calls `error` rather than returning `Left errorMessage`) 
  
 We have two designs one based on ADTs and another based on GADTs:
 

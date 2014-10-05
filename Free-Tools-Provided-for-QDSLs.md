@@ -1,5 +1,3 @@
-## Free Tools Provided for QDSLs
-
 > Shayan: it would be great if you could share your view on possibly what other "free" things we can (or cannot) provide. 
 
 * Free Term Generators

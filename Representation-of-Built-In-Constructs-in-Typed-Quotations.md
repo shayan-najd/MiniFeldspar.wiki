@@ -25,12 +25,15 @@ The (a) constructs should always be written without "$$".
 Then we have the following choices and they are all *compatible* with the minimal design discussed earlier:
 
 1. built-in constructs (b) are written without "$$"
+
    user defined functions are written with "$$"
 
 2. built-in constructs (b) are written with "$$"
+
    user defined functions are written with "$$"
 
 3. built-in constructs (b) are written without "$$"
+
    user defined functions are written without "$$"
   
 Out of these, (3) seems impossible in the existing implementation of Template Haskell (it requires kind of pre-processing), (2) seems overkill since the code would look ugly (full of "$$"s), (1) looks good to me (my current implementation follows (1)). 

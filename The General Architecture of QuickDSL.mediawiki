@@ -10,10 +10,10 @@ We have two designs one based on ADTs and another based on GADTs:
 
 * ADT based design is 
   
-  <code>(Exp , translate :: THExp t -> Env -> ErrM Exp , normalise :: Exp -> Exp)</code>
+  (Exp , translate :: THExp t -> Env -> ErrM Exp , normalise :: Exp -> Exp)
 * GADT based design is 
   
-  <code>(Exp g t , translate :: THExp t -> Env g -> ErrM (Exp g t) , normalise :: Exp g t -> Exp g t)</code>
+  (Exp g t , translate :: THExp t -> Env g -> ErrM (Exp g t) , normalise :: Exp g t -> Exp g t)
 
 Where the typing environment of free variables (i.e. domain-specific constructs) "Env" for the ADT based design is defined as follows:
 <source lang="haskell">

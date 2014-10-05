@@ -5,12 +5,15 @@ import qualified Language.Haskell.TH.Syntax as TH
 type THExp a = TH.Q (TH.TExp a)
 </source>
 
-Also assume <code>ErrM a</code> is a "correct" monadic implementation of <code>Either String a</code>;<code>fail</code> in the default implementation of <code>Either</code> monad in <code>Prelude</code>, calls <code>error</code> rather than returning <code>Left errorMessageString</code>.
+Also assume "ErrM a" is a correct monadic implementation of "Either String a"; "fail" in the default implementation of "Either" monad in "Prelude", calls "error" rather than returning "Left errorMessageString".
  
 We have two designs one based on ADTs and another based on GADTs:
 
-* ADT based design is as follows:
-  <source lang="haskell">
+* ADT based design is (Exp , translate :: THExp t -> Env -> ErrM Exp , normalise :: Exp -> Exp)
+* GADT based design is  (Exp g t , translate :: THExp t -> Env g -> ErrM (Exp g t) , normalise :: Exp g t -> Exp g t)
+
+where the typing environment of free variables (i.e. domain-specific constructs) "Env" for ADT based design is defined as follows:
+<source lang="haskell">
   data Env = 
       Emp
     | Cons TH.Name Typ Env
@@ -19,11 +22,10 @@ We have two designs one based on ADTs and another based on GADTs:
       Int 
     | Arr Typ Typ 
     | ...
-  </source>
-  QuickDSL is <code>(Exp , translate :: THExp t -> Env -> ErrM Exp , normalise :: Exp -> Exp)</code>
-
-* GADT based design is as follows:
-  <source lang="haskell">
+</source>
+ 
+and the typing environment of free variables (i.e. domain-specific constructs) "Env" for GADT based design is defined as follows:
+<source lang="haskell">
   data Env g where
      Emp  :: Env () 
      Cons :: TH.Name -> Typ a -> Env g -> Env (a , g)    
@@ -32,6 +34,4 @@ We have two designs one based on ADTs and another based on GADTs:
     Int :: Typ Int
     Arr :: Typ a -> Typ b -> Typ (a -> b)
     ...
-  </source>
-  QuickDSL is <code>(Exp g t , translate :: THExp t -> Env g -> ErrM (Exp g t) , normalise :: Exp g t -> Exp g t)</code>
- 
+</source>

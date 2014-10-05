@@ -13,7 +13,9 @@ I expect that one of the issues in the design is how we treat the constants that
 
 [Shayan:] 
 Before I answer, let us identify two classes of built-in constructs: 
+
 a. the one built into QuickDSL (i.e. "( , )" for pairs, Left, Right, and "()")
+
 b. the domain-specific constructs which are built into the back-end of a specific QDSL (e.g. "While"). 
 
 We also have user defined functions like "myPair = [|| \ x -> (x , x) ||]"

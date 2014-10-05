@@ -5,38 +5,33 @@ import qualified Language.Haskell.TH.Syntax as TH
 type THExp a = TH.Q (TH.TExp a)
 </source>
 
-Also assume <source lang="haskell">ErrM a</source> is a "correct" monadic implementation of `Either String a`. (`fail` in the default implementation of `Either` monad in `Prelude`, calls `error` rather than returning `Left errorMessage`) 
+Also assume <code>ErrM a</code> is a "correct" monadic implementation of <code>Either String a</code>. (<code>fail</code> in the default implementation of <code>Either</code> monad in <code>Prelude</code>, calls <code>error</code> rather than returning <code>Left errorMessageString</code>) 
  
 We have two designs one based on ADTs and another based on GADTs:
 
 * ADT based design is as follows:
-
-  > data Env = 
-  >
-  >       Emp
-  >
-  >     | Cons TH.Name Typ Env
-  >
-  > data Typ =
-  > 
-  >       Int 
-  >
-  >     | Arr Typ Typ 
-  >
-  >     | ...
-
-  QuickDSL is `(Exp , translate :: THExp t -> Env -> ErrM Exp , normalise :: Exp -> Exp)`   
+  <souce lang="haskell">
+  data Env = 
+      Emp
+    | Cons TH.Name Typ Env
+  
+  data Typ =
+      Int 
+    | Arr Typ Typ 
+    | ...
+  </source>
+  QuickDSL is <code>(Exp , translate :: THExp t -> Env -> ErrM Exp , normalise :: Exp -> Exp)</code>
 
 * GADT based design is as follows:
-
-  > data Env g where
-  >   Emp  :: Env () 
-  >   Cons :: TH.Name -> Typ a -> Env g -> Env (a , g)    
-  >
-  > data Typ a where
-  >   Int :: Typ Int
-  >   Arr :: Typ a -> Typ b -> Typ (a -> b)
-  >   ...
-  
-  QuickDSL is `(Exp g t , translate :: THExp t -> Env g -> ErrM (Exp g t) , normalise :: Exp g t -> Exp g t)`
+  <source lang="haskell">
+  data Env g where
+     Emp  :: Env () 
+     Cons :: TH.Name -> Typ a -> Env g -> Env (a , g)    
+   
+  data Typ a where
+    Int :: Typ Int
+    Arr :: Typ a -> Typ b -> Typ (a -> b)
+    ...
+  </source>
+  QuickDSL is <code>(Exp g t , translate :: THExp t -> Env g -> ErrM (Exp g t) , normalise :: Exp g t -> Exp g t)</code>
  

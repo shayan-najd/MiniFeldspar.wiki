@@ -10,7 +10,7 @@ Also assume <code>ErrM a</code> is a "correct" monadic implementation of <code>E
 We have two designs one based on ADTs and another based on GADTs:
 
 * ADT based design is as follows:
-  <souce lang="haskell">
+  <source lang="haskell">
   data Env = 
       Emp
     | Cons TH.Name Typ Env

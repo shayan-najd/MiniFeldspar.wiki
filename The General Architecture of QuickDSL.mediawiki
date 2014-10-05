@@ -4,9 +4,15 @@ Assume the following:
 import qualified Language.Haskell.TH.Syntax as TH
 type THExp a = TH.Q (TH.TExp a)</source>
 
-Also assume "ErrM a" is a correct monadic implementation of "Either String a"; "fail" in the default implementation of "Either" monad in "Prelude", calls "error" rather than returning "Left errorMessageString".
- 
-We have two designs one based on ADTs and another based on GADTs:
+Also assume "ErrM a" is a correct monadic implementation of "Either String a"; "fail" in the default implementation of "Either" monad in "Prelude" calls "error" rather than returning "Left errorMessageString".
+
+Here is a simple and minimal design. QuickDSL exposes only one main datatype, and two functions:
+
+# a representation (GADT or ADT) of open terms, e.g. <code>data Exp g a where ... </code>
+# a translation function that takes typed quotations, typing environment for domain-specific constructs (i.e. free variables), then returns the representation of the AST (in a monad to handle errors), e.g. <code> translate :: THExp t -> Env g -> ErrM (Exp g t) </code>
+# a normalisation function that takes an AST and returns an AST, e.g. <code> normalise :: Exp g t -> Exp g t </code>
+
+Therefore, we have two main designs based on above: one based on ADTs, and another based on GADTs:
 
 * ADT based design is 
   

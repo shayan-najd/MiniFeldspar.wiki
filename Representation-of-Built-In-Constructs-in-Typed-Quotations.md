@@ -1,8 +1,11 @@
 ## Question[Phil]: 
 
 I expect that one of the issues in the design is how we treat the constants that specify the QDSL. For instance, do we expect users to write
+
 `   [|| while (\i -> i < n) (\(i,f) -> (i+1, i*f)) (0,1) ||]`
+
  `or `
+
    `[|| $while (\i -> i < n) (\(i,f) -> (i+1, i*f)) (0,1) ||]`
 
 ## Answer[Shayan]: 

@@ -6,4 +6,4 @@ By the following architecture, we can move the computation associated with the "
 
 <code>(Exp g t , translate :: THExp t -> Env g -> THExp (Exp g t) , normalise :: Exp g t -> Exp g t)</code>
 
-By this architecture, the above example can be written as <code>normalise $$(translate [|| (\ x -> x) 'c' ||])</code>. Besides the performance, the good point about this design is that translation errors (type and scope errors) are caught at compile time.
+By this architecture, the above example can be written as <code>normalise $$(translate [|| (\ x -> x) 'c' ||])</code>. Besides the performance benefits, the good point about this design is that translation errors (type and scope errors) are caught at compile time.

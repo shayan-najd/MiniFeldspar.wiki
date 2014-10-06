@@ -2,7 +2,7 @@ In this note, I try to describe the possibility of running parts of QuickDSL in 
 
 Currently, QuickDSL can be viewed as <code>(Exp g t , translate :: THExp t -> Env g -> ErrM (Exp g t) , normalise :: Exp g t -> Exp g t)</code>, where both "translate" and "normalise" functions execute at runtime. For example, the expression <code>(fmap normalise . translate) [|| (\ x -> x) 'c' ||]</code> has runtime content (depending on GHC's optimisation process).
 
-By the following architecture, we can move the "translation" computation to the compile-time entirely:
+By the following architecture, we can move the computation associated with the "translation" function to the compile-time entirely:
 
 <code>(Exp g t , translate :: THExp t -> Env g -> THExp (Exp g t) , normalise :: Exp g t -> Exp g t)</code>
 

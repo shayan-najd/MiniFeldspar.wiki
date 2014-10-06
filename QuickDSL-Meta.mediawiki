@@ -1,4 +1,9 @@
 In this note, I try to describe the possibility of running parts of QuickDSL in the meta-level, which helps in increasing the performance and catching scope and type errors at compile-time.
 
-Currently, QuickDSL can be viewed as <code>(Exp g t , translate :: THExp t -> Env g -> ErrM (Exp g t) , normalise :: Exp g t -> Exp g t)</code>, where both "translate" and "normalise" functions execute at runtime. 
+Currently, QuickDSL can be viewed as <code>(Exp g t , translate :: THExp t -> Env g -> ErrM (Exp g t) , normalise :: Exp g t -> Exp g t)</code>, where both "translate" and "normalise" functions execute at runtime. For example, the expression <code>(fmap normalise . translate) [|| (\ x -> x) 'c' ||]</code> has runtime content (depending on GHC's optimisation process).
 
+By the following architecture, we can move the "translation" computation to the compile-time entirely:
+
+<code>(Exp g t , translate :: THExp t -> Env g -> THExp (Exp g t) , normalise :: Exp g t -> Exp g t)</code>
+
+By this architecture, the above example can be written as <code>normalise $$(translate [|| (\ x -> x) 'c' ||])</code>. Besides the performance, the good point about this design is that translation errors (type and scope errors) are caught at compile time.

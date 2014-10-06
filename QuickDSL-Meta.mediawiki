@@ -1,0 +1,4 @@
+In this note, I try to describe the possibility of running parts of QuickDSL in the meta-level, which helps in increasing the performance and catching scope and type errors at compile-time.
+
+Currently, QuickDSL can be viewed as <code>(Exp g t , translate :: THExp t -> Env g -> ErrM (Exp g t) , normalise :: Exp g t -> Exp g t)</code>, where both "translate" and "normalise" functions execute at runtime. 
+

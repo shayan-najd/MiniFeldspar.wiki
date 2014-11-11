@@ -6,3 +6,4 @@ The remaining tasks for making QFeldspar matching the paper (by priority):
 4. The task of making constants to be evaluated from left-to-right
 5. Continue Refactoring the tool, and represent it as an off-the-shelf tool
 6. Fixing Template Haskell 
+7. Writing the Haskell QDSL paper

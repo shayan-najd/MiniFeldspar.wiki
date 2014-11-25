@@ -4,7 +4,7 @@ The remaining tasks for making QFeldspar matching the paper (by priority):
 1. Send e-mail with version of power that preserves sharing under CDSL.
 2. Use cpp to convert generated code to code that uses float and *.
     Send e-mail with this code for Phil to add to paper.
-3. Change compiler to use return rather than out.
+3. <s>Change compiler to use return rather than out.</s>
 4. Define cdsl and qdsl as abbreviations for the compiler.
 5. Give examples that show Section 2 and Section 4 are running correctly.
 6. Replace UnsafePerformIO by name monad.

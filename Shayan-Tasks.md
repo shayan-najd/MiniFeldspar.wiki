@@ -1,7 +1,7 @@
 The remaining tasks for making QFeldspar matching the paper (by priority):
 
 0. <s>Overload constant in QDSL processor.</s>
-1. Send e-mail with version of power that preserves sharing under CDSL.
+1. <s>Send e-mail with version of power that preserves sharing under CDSL.</s>
 2. Use cpp to convert generated code to code that uses float and *.
     Send e-mail with this code for Phil to add to paper.
 3. <s>Change compiler to use return rather than out.</s>

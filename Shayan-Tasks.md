@@ -17,3 +17,4 @@ The remaining tasks for making QFeldspar matching the paper (by priority):
 13. Fixing Template Haskell 
 14. Writing the Haskell QDSL paper
 15. Add the complex example to paper
+16. Get the todos from Josef

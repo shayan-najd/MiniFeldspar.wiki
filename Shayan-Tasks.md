@@ -16,3 +16,4 @@ The remaining tasks for making QFeldspar matching the paper (by priority):
 12. Continue Refactoring the tool, and represent it as an off-the-shelf tool
 13. Fixing Template Haskell 
 14. Writing the Haskell QDSL paper
+15. Add the complex example to paper

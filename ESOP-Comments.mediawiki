@@ -1,0 +1,71 @@
+== Delta ==
+=== Problem ===
+The PC was unclear about the research contributions of this paper. In particular, novelty over ICFP'13 paper is unclear.
+=== Solution ===
+I think our delta is: to propose a general recipe for QDSL (quotation, either traditional or type-based, followed by normalisation); to explicate the role of the subformula property; to give three instances of QDSL; to observe that Feldspar can be reconstructed as a QDSL without loss of performance; to compare QDSL and CDSL techniques.
+
+I think there may be another reason why reviewers have trouble seeing the paper as novel: Section 3 is quite long, so by the time one reaches the new material in Sections 4, 5, 6 the reader is already tired out, and thinks the main point of the paper is Section 3, which is indeed not novel. So I propose that in the rewritten paper we move Section 3 until after most or all of the new material.
+
+== Handling Fixpoint ==
+=== Problem ===
+The comment: 
+"It is not clear whether the normalization approach advocated by this paper is practical. [..] the normalization rules in the paper do not consider fixpoint combinators."
+=== Solution ===
+The section on the subformula property needs to explain the treatment of fix and while in more detail. 
+
+== Losing Syntactic Sharing ==
+=== Problem === 
+The comment:
+"The given normalization algorithm critically depends on unrestricted tail-duplication of conditionals, which may lead to an exponential blow-up in code size."
+=== Solution ===
+We already have a formalism (excluded from the paper) that partially remedies this problem (by using contraction on wires / lazy substitution a la call-by-need). The general solution is to use something like a G-Abstract Machine, or first-class continuations.
+
+== Handling Higher-Order Constants ==
+=== Problem ===
+The comments: 
+"Weaker, restricted, properties might still hold, but this is not at all discussed in the paper. A similar point can be made about additional DSL constructs that cannot be 'translated away'."
+and
+"in a program of type String -> String, no subexpression could have type Int, even if the program is 'compute length of input string, and convert this number to a string'." 
+
+=== Solution === 
+We have a formalism (excluded from the paper) that discusses that "weaker" property. (\Phi restricted normal forms)
+
+
+== Related Works ==
+=== Problems ===
+===== Symbolic Execution =====
+The comment: 
+"QDSL is presented as a novel approach, but clearly symbolic manipulation of quotes terms has a long history (e.g. in the Lisp and Scheme community)."
+===== Partial Evaluation =====
+The comment: 
+"The relationship to partial evaluation is also not discussed at all, even though it seems closely related." 
+===== LMS =====
+...
+=== Solutions ===
+...
+
+
+== Syntactic Restriction ==
+=== Problem ===
+The comment: 
+"The approach presented in the paper allows DSL users to write invalid terms that get past the type checker. This invalidates a key principle of DSLs and is not consistent with the claim that the QDSL approach is superior to QDSL."
+and the fact that 
+"In our ICFP 2013 paper, there were four ways well-typed programs could fail dynamically: return a non-flat type, use more than one database, use an unpermitted operator, use an unpermitted construction. For QDSL Feldspar, the first of these is handled by adding the FO type class, the second is not an issue (or, for SQL, could be handled with more complex types), but the last two are indeed issues. In ICFP 2013, we pointed out they could be handled by writing a preprocessor. One of our ESOP referees pointed out that this could also be handled by using MetaHaskell named quasi-quotation to build in the preprocessor."
+=== Solution === 
+The original design of [https://github.com/shayan-najd/MiniFeldspar/wiki/QuickDSL-Meta QuickDSL-Meta] supports handling such restrictions at compile-time. Also, it is possible to use named quasi quotations in Haskell.
+
+== Types and Extensibility ==
+=== Problem ===
+The comment: 
+"Why is 'power' implemented having type Int -> Qt (Float -> Float ), and not Qt (Int -> Float -> Float ) or Qt Int -> Qt Float -> Qt Float? Are there any trade-offs? What are the guidelines for a DSL designer / user?"
+and the fact that with extensible datatypes (as in Scala, or in Haskell via Axelsson's Syntactic) one can write a normaliser for an extensible datatype (the deep embedding) and reuse it. Axelsson and others already provide such reusable normalisers; a DSL developer just needs to import their libraries and use their frameworks. Why bother developing a QDSL?
+=== Solution === 
+...
+
+== Hard Limits of CDSL ==
+=== Problem ===
+The comment:
+"You write: 'Hence, an advantages of the CDSL approach—that it generates terms essentially in normal form—turns out to be restricted to a limited set of types, including functions and products, but excluding sums.'  Is this grouping of features fundamental, or is it an accident of the particular source and target language here?  E.g., poor support for sums in C?  Addendum after reading more: now it looks like an artifact of building products but not sums into the CDSL type."
+=== Solution ===
+The complex numbers implementation in CDSL is an example of such hard limit which we have not included the paper.
+  

@@ -33,6 +33,8 @@ We have a formalism (excluded from the paper) that discusses that "weaker" prope
 
 == Related Works ==
 === Problems ===
+===== Quoted DSL in Lisp =====
+The message "Finding an early reference to a DSL built with quotation in Lisp would be a good idea."
 ===== Symbolic Execution =====
 The comment: 
 "QDSL is presented as a novel approach, but clearly symbolic manipulation of quotes terms has a long history (e.g. in the Lisp and Scheme community)."
